@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Página no encontrada | Sebastián Gil Arquitectos</title>
+  <!-- Rutas desde la raíz: esta página se sirve en cualquier dirección que no exista -->
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/marca.css?v=7">
+  <link rel="stylesheet" href="/css/estilos.css?v=10">
+  <style>
+    .p404 { min-height: 100svh; display: grid; align-items: center; padding: 7.5rem 0 3rem; }
+    .p404__grid { display: grid; gap: 3rem; max-width: 72rem; }
+    .p404 h1 { font-size: var(--t-h2); font-weight: 300; margin: 1.4rem 0 1.2rem; }
+    .p404 .lead { color: #3E3A33; }
+    .p404__botones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+    .p404__linea { border-color: var(--grafito); color: var(--grafito); }
+    .p404__linea:hover { background: var(--grafito); color: var(--marfil); }
+    .p404__mas { margin-top: 1.8rem; font-size: var(--t-small); color: var(--gris); }
+    .plano { width: 100%; max-width: 30rem; height: auto; margin: 0 auto; color: var(--grafito); }
+    .plano .hueco { stroke: var(--bronce); stroke-dasharray: 7 7; animation: trazo 1.8s linear infinite; }
+    @keyframes trazo { to { stroke-dashoffset: -28; } }
+    @media (prefers-reduced-motion: reduce) { .plano .hueco { animation: none; } }
+    @media (min-width: 900px) { .p404__grid { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 5rem; } }
+  </style>
+</head>
+<body class="legal-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="header">
+    <a class="brand" href="/" aria-label="Sebastián Gil Arquitectos, ir a la página principal">
+      <img src="/brand/logo-horizontal-oscuro.svg" alt="" width="220" height="40" style="height:2.4rem;width:auto">
+    </a>
+    <a class="btn btn--bronce header__cta" href="/#contacto">Cuéntanos tu proyecto</a>
+  </header>
+  <main class="p404" id="contenido">
+    <div class="wrap p404__grid">
+      <div>
+        <p class="eyebrow">Error 404</p>
+        <h1>Esta estancia <em>no está en los planos</em></h1>
+        <p class="lead">La página que buscas no existe o ha cambiado de sitio. Desde aquí puedes volver a la casa.</p>
+        <div class="p404__botones">
+          <a class="btn btn--bronce btn--lg" href="/">Volver al inicio</a>
+          <a class="btn btn--lg p404__linea" href="/obra-construida/">Ver obra construida</a>
+        </div>
+        <p class="p404__mas">¿Buscabas algo concreto? <a href="/contacto.html">Escríbenos</a>.</p>
+      </div>
+      <svg class="plano" viewBox="0 0 440 360" fill="none" stroke="currentColor" role="img" aria-label="Plano de una casa con una estancia sin dibujar, marcada como 404">
+        <!-- muros: la esquina superior derecha queda sin construir -->
+        <path stroke-width="7" d="M20 30H260V150H420V330H20Z"/>
+        <path stroke-width="4" d="M20 190H90M140 190H200M200 30V100M200 150V250M200 300V330M200 150H260M300 150H420"/>
+        <!-- puertas -->
+        <path stroke-width="1.2" d="M90 190V240A50 50 0 0 0 140 190M200 100H250A50 50 0 0 1 200 150M200 250H250A50 50 0 0 1 200 300M260 150V110A40 40 0 0 1 300 150"/>
+        <!-- ventanas -->
+        <path stroke="var(--marfil)" stroke-width="3" d="M60 30H150M20 80V140M20 235V290M260 330H370M420 200V280"/>
+        <path stroke-width="1" d="M60 27H150M60 33H150M17 80V140M23 80V140M17 235V290M23 235V290M260 327H370M260 333H370M417 200V280M423 200V280"/>
+        <!-- la estancia que falta -->
+        <path class="hueco" stroke-width="2" d="M260 30H420V150"/>
+        <text x="340" y="108" text-anchor="middle" stroke="none" fill="var(--bronce-texto)" style="font:300 58px var(--f-display); font-variant-numeric:lining-nums">404</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
