@@ -4,7 +4,10 @@
 (function () {
   var KEY = 'sg_cookies_v1', C = window.SG_CONFIG || {};
   function read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
-  function save(v) { v.ts = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  /* Versión del aviso. 2 = nombra a OpenAI (ChatGPT Ads). Quien aceptó la versión anterior no aceptó
+     a OpenAI: se le vuelve a preguntar y, mientras tanto, el píxel de OpenAI no se carga. */
+  var VER = 2;
+  function save(v) { v.ts = Date.now(); v.ver = VER; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   function addScript(src, text) {
     var s = document.createElement('script');
     if (src) { s.async = true; s.src = src; } else { s.text = text; }
@@ -22,13 +25,35 @@
         + 'gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted"});'
         + 'gtag("js",new Date());gtag("config","' + C.googleAdsId + '");');
     }
+    if (C.openaiPixelId) {
+      var okOpenai = !!v.ads && v.ver >= 2;
+      if (okOpenai && !loaded.openai) {
+        loaded.openai = true;
+        window.oaiq = window.oaiq || function () { window.oaiq.q.push(arguments); };
+        window.oaiq.q = window.oaiq.q || [];
+        window.oaiq('consent', true);
+        window.oaiq('init', { pixelId: C.openaiPixelId });
+        addScript('https://bzrcdn.openai.com/sdk/oaiq.min.js');
+      } else if (loaded.openai) {
+        /* Si retira el permiso, el píxel deja de medir y borra sus cookies. */
+        window.oaiq('consent', okOpenai);
+      }
+      loaded.openaiOk = okOpenai;
+    }
     if (v.analytics && C.clarityId && !loaded.clarity) {
       loaded.clarity = true;
       addScript(null, '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","' + C.clarityId + '");');
     }
   }
+  /* Conversiones de ChatGPT Ads: formulario enviado = lead_created; teléfono o WhatsApp = evento propio. */
+  function convOpenai(kind) {
+    if (!loaded.openaiOk || typeof window.oaiq !== 'function') return;
+    if (kind === 'formulario') window.oaiq('measure', 'lead_created', { type: 'customer_action' });
+    else if (kind === 'contacto') window.oaiq('measure', 'custom', { type: 'custom' }, { custom_event_name: 'clic_telefono_whatsapp' });
+  }
   /* Conversiones de Google Ads: solo si hay consentimiento de publicidad y la etiqueta está cargada. */
   window.SG_conv = function (kind) {
+    convOpenai(kind);
     var map = C.adsConversions || {};
     if (!loaded.ads || typeof window.gtag !== 'function' || !map[kind]) return;
     window.gtag('event', 'conversion', { send_to: map[kind], value: 1.0, currency: 'EUR', transport_type: 'beacon' });
@@ -52,9 +77,9 @@
     box = document.createElement('div'); box.className = 'ck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Aviso de cookies');
     var cur = read() || {};
     box.innerHTML = '<h2>Tu privacidad</h2>'
-      + '<p>Usamos cookies de medición y publicidad solo si lo aceptas. Puedes rechazarlas sin que cambie nada en la web. Más información en la <a href="' + base + 'cookies.html">política de cookies</a>.</p>'
+      + '<p>Usamos cookies de medición y publicidad de Google, Microsoft y OpenAI solo si lo aceptas. Puedes rechazarlas sin que cambie nada en la web. Más información en la <a href="' + base + 'cookies.html">política de cookies</a>.</p>'
       + (config ? '<label><input type="checkbox" data-k="analytics"' + (cur.analytics ? ' checked' : '') + '><span>Medición (Microsoft Clarity)<small>Cómo se usa la web, de forma anonimizada.</small></span></label>'
-        + '<label><input type="checkbox" data-k="ads"' + (cur.ads ? ' checked' : '') + '><span>Publicidad (Google Ads)<small>Medir qué anuncios llevan a una consulta.</small></span></label>' : '')
+        + '<label><input type="checkbox" data-k="ads"' + (cur.ads ? ' checked' : '') + '><span>Publicidad (Google Ads y ChatGPT Ads)<small>Medir qué anuncios llevan a una consulta. OpenAI puede recibir cifrados los datos de contacto que escribas.</small></span></label>' : '')
       + '<div class="ck__row">' + (config
         ? '<button class="ck__ok" data-a="save">Guardar selección</button>'
         : '<button class="ck__ok" data-a="all">Aceptar todas</button><button data-a="none">Rechazar</button><button data-a="cfg">Configurar</button>')
@@ -71,7 +96,8 @@
   }
   function init() {
     var v = read();
-    if (v) apply(v); else show(false);
+    if (v) apply(v);
+    if (!v || (C.openaiPixelId && v.ads && !(v.ver >= 2))) show(false);
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-cookie-settings]');
       if (t) { e.preventDefault(); show(true); }

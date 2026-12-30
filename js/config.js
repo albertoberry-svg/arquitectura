@@ -33,6 +33,10 @@ window.SG_CONFIG = {
     contacto:   'AW-1038334780/jVSwCNPM1rsdELz2ju8D'    // Estudio · Clic teléfono o WhatsApp
   },
 
+  /* ChatGPT Ads (OpenAI): ID del píxel, de Gestor de anuncios > Conversiones. Vacío = no se carga nada.
+     Solo se carga si el visitante aceptó la publicidad con el aviso que ya nombra a OpenAI. */
+  openaiPixelId: '9vM9GxeHRB5H9i3QmDkivC',
+
   /* Endpoint del formulario. Vacío = modo demostración (valida y muestra la
      confirmación sin enviar nada). Para conectarlo, indica una URL que acepte
      POST con JSON (Formspree, Base44, función serverless, etc.). */
