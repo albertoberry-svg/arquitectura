@@ -1,4 +1,3 @@
-# Sebastián Gil Arquitectos — cambiar el dominio si finalmente es otro
 User-agent: *
 Allow: /
 
