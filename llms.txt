@@ -1,6 +1,6 @@
 # Sebastián Gil Arquitectos
 
-> Estudio de arquitectura dedicado a la vivienda, dirigido por la arquitecta Eva Sebastián Gil (COAM n.º 22248). Casas unifamiliares a medida, edificios plurifamiliares, viviendas Passivhaus, reformas integrales, rehabilitación y licencias. Zona principal: Comunidad de Madrid, con proyectos en otros puntos de España como Segovia.
+> Estudio de arquitectura dedicado a la vivienda, dirigido por la arquitecta Eva Sebastián Gil (COAM n.º 22248). Casas unifamiliares a medida, edificios plurifamiliares, reformas integrales, rehabilitación y licencias. Zona principal: Comunidad de Madrid, con proyectos en otros puntos de España como Segovia.
 
 ## Datos del estudio
 
@@ -14,7 +14,7 @@
 
 ## Servicios
 
-- Obra nueva: vivienda unifamiliar, plurifamiliar y Passivhaus.
+- Obra nueva: vivienda unifamiliar y plurifamiliar.
 - Reforma integral, rehabilitación de edificios, ampliaciones y cambios de uso.
 - Licencias de obra y actividad.
 - Dirección de obra y coordinación de seguridad y salud.
@@ -36,8 +36,8 @@
 - [Arquitecto en El Viso y Nueva España, Chamartín](https://sebastiangilarquitectos.com/arquitecto-el-viso-nueva-espana.html): qué se puede tocar en una colonia protegida, cuánto se puede construir y reforma de pisos y chalets.
 - [Arquitecto en el barrio de Salamanca, Madrid](https://sebastiangilarquitectos.com/arquitecto-barrio-salamanca-madrid.html): reforma de pisos señoriales en Recoletos y Castellana, qué permite un edificio protegido, permisos y precios.
 - [Reforma integral en Segovia](https://sebastiangilarquitectos.com/reforma-integral-segovia-madrid.html): reformas de pisos y viviendas, con obras en Segovia y Sepúlveda.
-- [Vivienda Passivhaus](https://sebastiangilarquitectos.com/vivienda-passivhaus.html): casas de consumo casi nulo.
-- [Obra construida](https://sebastiangilarquitectos.com/obra-construida/): obras ejecutadas, con fotografías reales.
+- [Qué es una casa Passivhaus](https://sebastiangilarquitectos.com/vivienda-passivhaus.html): guía informativa sobre el estándar, su coste y el clima de Madrid.
+- [Obra construida](https://sebastiangilarquitectos.com/obra-construida/): obras ejecutadas, con fotografías.
 - [Contacto](https://sebastiangilarquitectos.com/contacto.html): formulario, teléfono y email.
 
 ## Obra construida
