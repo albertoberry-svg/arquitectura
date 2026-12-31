@@ -506,25 +506,36 @@ figcaption span { display: block; font-size: var(--t-micro); letter-spacing: .24
 .footer__brand img { width: 15rem; height: auto; margin-bottom: 1.4rem; }
 .footer__brand p { max-width: 24rem; }
 .footer__nav, .footer__legal { display: grid; gap: .7rem; align-content: start; }
+.footer__col { display: contents; }
 .footer a { text-decoration: none; color: var(--marfil); }
 .footer a:hover { color: var(--bronce-claro); }
 .footer__base { display: grid; gap: .6rem; margin-top: 3.5rem; padding-top: 1.6rem; border-top: 1px solid rgba(239, 234, 226, .1); font-size: .76rem; }
 @media (min-width: 900px) {
-  .footer__grid { grid-template-columns: 2fr 1fr 1fr; }
+  .footer__grid { grid-template-columns: 2fr 1fr 2fr; }
+  .footer__legal { grid-template-columns: 1fr 1fr; gap: 2.6rem; }
+  .footer__col { display: grid; gap: .7rem; align-content: start; }
   .footer__base { grid-template-columns: auto 1fr; justify-items: end; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .footer__grid { grid-template-columns: 1fr auto auto; }
+  .footer__legal { grid-template-columns: auto auto; }
 }
 
 /* WhatsApp flotante */
 .wa-float {
   position: fixed; z-index: 90; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
   display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%;
-  background: var(--grafito); color: var(--bronce-claro); border: 1px solid rgba(196, 168, 119, .5);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  background: #25D366; color: #fff;
+  box-shadow: 0 0 18px rgba(37, 211, 102, .55), 0 8px 24px rgba(0, 0, 0, .28);
   transition: opacity .4s, transform .4s var(--ease);
 }
-.wa-float svg { width: 1.6rem; height: 1.6rem; }
+.wa-float svg { width: 1.85rem; height: 1.85rem; }
+.wa-float::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; opacity: 0; pointer-events: none; }
+.js .wa-float.is-visible::after, html:not(.js) .wa-float::after { animation: wa-destello 3.2s ease-out infinite; }
+@keyframes wa-destello { 0% { transform: scale(1); opacity: .7; } 55%, 100% { transform: scale(1.5); opacity: 0; } }
 .js .wa-float { opacity: 0; transform: translateY(1rem); pointer-events: none; }
 .js .wa-float.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.js .wa-float.is-visible:hover { transform: scale(1.06); }
 
 /* ---------- 15 · Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
